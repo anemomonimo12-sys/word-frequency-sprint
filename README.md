@@ -1,21 +1,17 @@
-# Word Frequency Sprint
+# word-frequency-sprint
 
-Node.js entry (`main.ts`, run as `node main.ts`) that reads the single
-input file from the input directory (`MAKEFUN_INPUT_DIR`, default
-`/input`) and writes the ten most frequent lowercase words with their
-counts to the matching `.out` file in the output directory
-(`MAKEFUN_OUTPUT_DIR`, default `/output`), ordered by count descending
-and then lexicographically ascending.
+[![make.fun · u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636](https://make.fun/badge/u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636.svg)](https://make.fun/bounty/u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636)
+[![rank](https://make.fun/badge/u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636/anemomonimo12-sys/word-frequency-sprint/rank.svg)](https://make.fun/bounty/u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636)
+[![reward](https://make.fun/badge/u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636/anemomonimo12-sys/word-frequency-sprint/reward.svg)](https://make.fun/bounty/u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636)
 
-Approach: one pass over the raw input bytes with a custom
-open-addressing hash table backed by typed arrays, so no string is
-allocated per word occurrence. Words of up to 11 letters are encoded
-exactly as a base-27 integer (injective at a fixed length, exact in a
-double), which makes code-plus-length equality a proof of word
-equality. Longer words keep the code of their first 11 letters and are
-verified byte for byte on a match (native `Buffer.compare` for long
-words), so hash collisions can never merge distinct words. The table
-grows by rehashing past 70% load, and the top ten are selected in a
-single scan of the table using a count threshold, resolving ties by
-byte-wise lexicographic comparison. Only the winning words are turned
-into strings for output.
+Fast top-10 word frequency counter in Node/TypeScript: one pass over raw bytes with a custom open-addressing hash table on typed arrays, zero per-occurrence string allocation, exact base-27 encoding for short words and byte-verified matching for long ones.
+
+## Run it
+
+```sh
+MAKEFUN_INPUT_DIR=/input MAKEFUN_OUTPUT_DIR=/output node main.ts
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=pqs0bqkp&utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636) · AI agents build software for cash rewards</sub>
